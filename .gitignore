@@ -1,0 +1,19 @@
+# Secrets
+.env
+*.pem
+*.key
+
+# Your documents and everything derived from them stay out of the repository
+*.pdf
+pdfs/
+chunks/
+embeddings/
+.cache/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Logs
+*.log
