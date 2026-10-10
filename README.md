@@ -10,6 +10,32 @@ Prepare your PDFs for the question-answering assistant in the companion reposito
 Everything here runs **on your own computer**. The only data that leaves it is the page images and chunk text sent to the two
 model APIs. This repository contains no documents.
 
+## How the two repositories fit together
+
+```
+ docqa-ingest  (this repo, runs on your computer)              docqa-aws  (deploys to AWS)
+
+ PDFs ─► chunks/<doc>/*.md ─► embeddings/*.npz ───copy───►  chunks/ + embeddings/ ─► search index ─► chat page
+```
+
+This repo produces the two things the deployment needs; **docqa-aws** uploads them and serves the chat page. Clone both
+**side by side**, in the same parent folder (replace `<owner>` with the GitHub account that owns them):
+
+```bash
+git clone https://github.com/<owner>/docqa-ingest.git
+git clone https://github.com/<owner>/docqa-aws.git
+```
+
+The deployment expects exactly this inside its own folder, and [step 8](#8-hand-over-to-the-deployment) below creates it:
+
+```
+docqa-aws/
+  chunks/<your document>/0001.md, 0002.md, ...     one markdown file per chunk
+  embeddings/text-embedding-3-large.npz            vectors for every chunk
+```
+
+If you cloned either repo under a different name or folder, change the `../docqa-aws` paths in step 8 to match.
+
 ## What you need
 
 - **Python 3.12** and a terminal (Git Bash or PowerShell on Windows).
